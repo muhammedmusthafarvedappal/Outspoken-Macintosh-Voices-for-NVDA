@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MacinTalk OutSpoken Voices</title>
+</head>
+<body>
+<h1>MacinTalk OutSpoken Voices</h1>
+
+<p>This add-on gives NVDA the speech of the Macintosh between 1984 and 1996: the
+real MacinTalk and outSPOKEN engine code, running under a 68000 emulator inside
+NVDA, so it sounds like the machines did rather than like a modern imitation.</p>
+
+<p>Every engine and every voice file is included. Install the add-on and the
+synthesizer is there in NVDA's list; there is nothing to extract and no folder
+to fill in.</p>
+
+<h2>Voices</h2>
+
+<p>Thirty-six voices, all offered in one list:</p>
+
+<ul>
+<li>MacinTalk 1 (1984): Male, Female.</li>
+<li>MacinTalk 2: Ben, Boris, Brenda, Mariel, Marvin, Mr. Hughes, Otis,
+RoboVox, Votron, Xero.</li>
+<li>MacinTalk 3: Fred, Kathy, Princess, Junior, Ralph, Albert, Whisper,
+Zarvox, Trinoids, Bells, Cellos, Pipe Organ, Good News, Bad News, Boing,
+Bubbles, Bahh, Deranged, Hysterical.</li>
+<li>MacinTalk Pro (1993): Agnes, Bruce, Victoria.</li>
+<li>MacinTalk Pro in Spanish (1996): Carlos, Catalina.</li>
+</ul>
+
+<p>The MacinTalk 1 voices are the plainest of the set. The MacinTalk 2 voices
+are the ones most people remember from the Macintosh of the late 1980s and
+early 1990s: Boris is the low growl, RoboVox the robot, Votron the very deep
+one. MacinTalk 3 is the System 7 set, the one that stayed essentially the same
+into Mac OS X, and it includes the singing ones: Bells, Cellos, Pipe Organ,
+Good News, Bad News, Boing, Bubbles, Bahh, Deranged and Hysterical. MacinTalk
+Pro was the first concatenative Macintosh synthesizer, and it is the voice most
+people mean when they remember what a Mac sounded like; Agnes is the clear
+female, Bruce the male, Victoria the softer female.</p>
+
+<h2>The Spanish voices</h2>
+
+<p>Carlos and Catalina are MacinTalk Pro in Mexican Spanish, a separate
+synthesiser Apple gave away in 1996 as part of PlainTalk 1.5. They read Spanish
+text as Spanish, with Spanish letter-to-sound rules, and they count in Spanish:
+25 is "veinticinco", not "twenty five".</p>
+
+<p>Both are tagged as Spanish voices, so NVDA's automatic language switching
+will use them for Spanish text if you have that turned on and this synthesizer
+selected.</p>
+
+<p>Write Spanish with its accents (años, día, México) if you can. The engine
+takes the Macintosh character set, so accented letters and ñ are read as the
+Spanish letters they are.</p>
+
+<h2>Settings</h2>
+
+<p>Choose the synthesizer in NVDA's speech settings, then:</p>
+
+<ul>
+<li><strong>Voice</strong> picks one of the thirty-six.</li>
+<li><strong>Rate</strong> goes from about 60 to about 900 on the engine's own
+scale. The engine was designed for roughly 150 to 300; below about 80 it is
+very slow and above about 600 it is hard to follow.</li>
+<li><strong>Pitch</strong> moves the fundamental of the voice. It applies to
+every voice here except the MacinTalk 2 ones, where the engine has a pitch
+setting of its own that does not behave and is left alone deliberately.</li>
+<li><strong>Read numbers as words</strong> is on by default: 30 is spoken
+"thirty" rather than "three zero", and with the Spanish voices, 30 is
+"treinta". The 1984 letter-to-sound rules can only name digits one at a time,
+so reading them as words is done here before the text reaches the engine. Turn
+it off for phone numbers, version strings and long identifiers, where digit by
+digit is easier to follow.</li>
+</ul>
+
+<p>All four are in the settings ring as well.</p>
+
+<h2>Notes</h2>
+
+<ul>
+<li>Speech is generated at 22254 Hz, the rate the original engine writes, and
+  played as it comes. Typing is interrupted as soon as you type, as with any
+  other NVDA synthesizer.</li>
+<li>A phrase takes about 15 to 250 milliseconds to render, depending on which
+  engine and how long it is. The MacinTalk Pro engines are the slowest to
+  render and the MacinTalk 1 and 2 ones the fastest.</li>
+<li>MacinTalk 3 and MacinTalk Pro are heavier engines: they need more memory
+  and a little more of the emulator, and switching to one of their voices takes
+  a moment the first time.</li>
+<li>The emulator runs inside NVDA's own process, so a fault in the emulated
+  engine would affect NVDA itself. The original code is not modified, and it
+  has been driven for years by the SAPI 5 build of the same engine.</li>
+<li>If the synthesizer does not appear in the list, the engine files in the
+  add-on's <code>rom</code> folder are missing or damaged. Reinstall the
+  add-on.</li>
+</ul>
+
+<h2>Credits</h2>
+
+<p>The engine and the voice data come from Josh Kennedy's outSPOKEN Voices
+SAPI5 project and from Tamas Geczy's outspoken-nvda, which run the original
+Macintosh speech code under the Musashi 68000 emulator. The driver descends
+from both. The MacinTalk engine and voices are the work of Apple, Berkeley
+Systems and ALVA Access Group and remain theirs; see NOTICE.md in the source
+archive.</p>
+
+<p>Add-on by Muhammed Musthafa R V Edappal:
+https://github.com/muhammedmusthafarvedappal</p>
+</body>
+</html>
