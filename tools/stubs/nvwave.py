@@ -1,5 +1,5 @@
 # Minimal stand-ins for the NVDA modules the driver imports, so the real
-# synthDrivers/outspoken.py can be imported and driven outside NVDA.
+# synthDrivers/macintalkvoices.py can be imported and driven outside NVDA.
 import time
 import threading
 

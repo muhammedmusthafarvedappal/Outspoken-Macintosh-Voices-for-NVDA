@@ -1,4 +1,4 @@
-# MacinTalk OutSpoken Voices — NVDA add-on, source
+# MacinTalk Voices — NVDA add-on, source
 
 An NVDA synthesizer add-on that speaks with the original Macintosh speech code
 of 1984 to 1996: MacinTalk 1, MacinTalk 2, MacinTalk 3, MacinTalk Pro, and
@@ -7,6 +7,13 @@ Thirty-six voices, with every engine and every voice file inside the add-on.
 
 Version 0.2. Author: Muhammed Musthafa R V Edappal —
 https://github.com/muhammedmusthafarvedappal
+
+## A separate project
+
+This is a separate project. Tamas Geczy does not make it, test it or support
+it. Problems with it should be reported to the add-on's author, Muhammed
+Musthafa R V Edappal, and not to him. It is not the outSPOKEN add-on from
+http://github.com/tgeczy/outspoken-speech.
 
 ## What is in here
 
@@ -21,8 +28,8 @@ addon/                          the add-on source, as it is packaged
   LICENSE.txt                   MIT, for the code
   doc/en/readme.html            the add-on's help page
   synthDrivers/
-    outspoken.py                the NVDA synthesizer driver
-    _outspoken/
+    macintalkvoices.py          the NVDA synthesizer driver
+    _macintalkvoices/
       osp.py                    ctypes binding to the emulator host
       engine.py                 MacinTalk 1: the .sp driver protocol
       macintalk2.py             MacinTalk 2: the Component Manager protocol
@@ -79,8 +86,8 @@ every voice inside its `rom/` folder, so the data has to be in place before
 ```
 rom/macintalk1  rom/macintalk2  rom/macintalk3  rom/macintalkpro
 rom/macintalkespanol  rom/voices/<name>/...
-addon/synthDrivers/_outspoken/osp_host.dll       the 64-bit host
-addon/synthDrivers/_outspoken/osp_host_x86.dll   the 32-bit host
+addon/synthDrivers/_macintalkvoices/osp_host.dll       the 64-bit host
+addon/synthDrivers/_macintalkvoices/osp_host_x86.dll   the 32-bit host
 ```
 
 The two host DLLs are the 64-bit and 32-bit Windows builds that ship with the
@@ -91,7 +98,7 @@ completion routines. `tools/` and `build_addon.py` do not need them.
 ## Building the add-on
 
 ```
-python3 build_addon.py            # writes dist/MacinTalk-OutSpoken-Voices-0.2.nvda-addon
+python3 build_addon.py            # writes dist/MacinTalk-Voices-0.2.nvda-addon
 ```
 
 The add-on is a zip of the *contents* of `addon/`, with `manifest.ini` at the
@@ -104,11 +111,13 @@ That is exactly how 0.1 failed to install on 2026-12-30.
 
 * The engines and the voice data ship inside the add-on, in `rom/`. Muhammed
   asked for this specifically: install it and it speaks, nothing to extract.
-* `rom.py` searches the add-on's `rom` folder first, and the older
-  `%APPDATA%\nvda\outspoken-roms` folder second (so a user can still drop in a
+* `rom.py` searches the add-on's `rom` folder first, then
+  `%APPDATA%\nvda\macintalkvoices-roms`, then the older
+  `%APPDATA%\nvda\outspoken-roms` that 0.1 read (so a user can still drop in a
   different extraction, without being able to break the bundled one).
-* `outspokenRom.py` — the first-run dialog that asked the user to supply the
-  engine — is not shipped. There is nothing left to ask for.
+* `outspokenRom.py` from the reference driver — the first-run dialog that
+  asked the user to supply the engine — is not shipped. There is nothing left
+  to ask for.
 * Rebranded: manifest name, summary, description, author and url; a help page
   and a notice.
 * **0.2** adds MacinTalk 3, MacinTalk Pro and MacinTalk Pro in Spanish to the
@@ -122,6 +131,20 @@ That is exactly how 0.1 failed to install on 2026-12-30.
 * **Every voice id in 0.1 is unchanged** (`male`, `female`, `mtk2:Ben` ...).
   NVDA persists the voice id, so a renamed id silently resets a user's choice.
   The new ids follow the same scheme: `mtk3:Fred`, `gala:Bruce`, `cami:Carlos`.
+  The synthesizer's *name* did change, and NVDA keeps a synthesizer's settings
+  under its name: anyone upgrading from 0.1 picks "MacinTalk voices" in NVDA's
+  speech settings once and sets voice, rate and pitch again. Their old values
+  are still in the config under `outspoken`, which is the other add-on's
+  section, so they are deliberately not read.
+* **0.2 gives the add-on an identity of its own**, so that it can be installed
+  next to the outSPOKEN add-on and each keeps its own settings: the driver
+  module (`macintalkvoices.py`), the engine package (`_macintalkvoices`), the
+  synthesizer name (`macintalkvoices`) and the manifest name (`MacinTalk
+  Voices`) are all this project's own. The engine package is imported by
+  package name, not as loose modules on `sys.path`: two flat modules called
+  `rom`, `osp` or `voices` in one NVDA process would answer for both add-ons,
+  whichever loaded first. The readme, the help page and NOTICE.md now say that
+  this is a separate project which Tamas Geczy does not make, test or support.
 * Nothing in the MacinTalk 1 or MacinTalk 2 engine protocol, the emulator
   bindings or the 0.1 audio path was changed. The twelve 0.1 voices render
   byte-for-byte the audio they rendered in 0.1, which is checked below.

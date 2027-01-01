@@ -1,8 +1,15 @@
 # Notices and credits
 
-**MacinTalk OutSpoken Voices**, an NVDA synthesizer add-on.
+**MacinTalk Voices**, an NVDA synthesizer add-on.
 
 Add-on by Muhammed Musthafa R V Edappal — https://github.com/muhammedmusthafarvedappal
+
+## A separate project
+
+This is a separate project. **Tamas Geczy does not make it, test it or support
+it.** Problems with it should be reported to the add-on's author, Muhammed
+Musthafa R V Edappal, and not to him. It is **not** the outSPOKEN add-on from
+http://github.com/tgeczy/outspoken-speech.
 
 Nothing here is claimed as original work of the add-on's author. What follows
 says who made each part and under what terms it is included.
@@ -96,8 +103,16 @@ supply the engine" dialog — are released under the same MIT licence.
 * Version 0.2 adds MacinTalk 3, MacinTalk Pro and MacinTalk Pro in Spanish
   alongside the twelve voices of 0.1. Every voice id in 0.1 is unchanged, and
   the audio of those twelve is byte-for-byte what 0.1 rendered.
-* `synthDrivers/_outspoken/rom.py` looks in the add-on's `rom` folder first and
-  in the old `%APPDATA%\nvda\outspoken-roms` folder second.
-* `synthDrivers/outspokenRom.py` (a first-run dialog asking for engine files)
+* `synthDrivers/_macintalkvoices/rom.py` looks in the add-on's `rom` folder
+  first, then in `%APPDATA%\nvda\macintalkvoices-roms`, then in the older
+  `%APPDATA%\nvda\outspoken-roms` that 0.1 read.
+* `outspokenRom.py` from the reference driver (a first-run dialog asking for engine files)
   is gone: there is nothing left to ask for.
+* **0.2** gives the add-on an identity of its own, so that it can be
+  installed alongside the outSPOKEN add-on and each keeps its own settings:
+  the driver module, the engine package, the synthesizer name and the add-on's
+  manifest name are all this project's own. The engine package is imported as
+  a package of its own (`_macintalkvoices`) rather than as loose modules on
+  `sys.path`, because two flat modules called `rom` or `osp` in one NVDA
+  process would answer for both add-ons.
 * Manifest, help page and this notice.

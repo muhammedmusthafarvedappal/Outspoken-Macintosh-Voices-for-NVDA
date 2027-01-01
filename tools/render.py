@@ -10,7 +10,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ADDON = os.environ.get("ADDON_DIR") or os.path.join(os.path.dirname(HERE), "addon")
 sys.path.insert(0, os.path.join(HERE, "stubs"))
 sys.path.insert(0, os.path.join(ADDON, "synthDrivers"))
-sys.path.insert(0, os.path.join(ADDON, "synthDrivers", "_outspoken"))
 
 OUT = os.path.join(HERE, "out")
 os.makedirs(OUT, exist_ok=True)
@@ -18,7 +17,7 @@ os.makedirs(OUT, exist_ok=True)
 import nvwave                                                  # noqa: E402
 import synthDriverHandler                                      # noqa: E402
 
-import osp                                                     # noqa: E402
+from _macintalkvoices import osp                               # noqa: E402
 
 #: Point the harness at a host build other than the one beside the driver --
 #: on Linux, `OSP_HOST_LIB=/path/to/libosp_host.so`, built with the project's
@@ -27,8 +26,8 @@ import osp                                                     # noqa: E402
 if os.environ.get("OSP_HOST_LIB"):
     osp.DLL = os.environ["OSP_HOST_LIB"]
 
-import outspoken                                               # noqa: E402
-import rom                                                     # noqa: E402
+import macintalkvoices                                         # noqa: E402
+from _macintalkvoices import rom                               # noqa: E402
 
 
 def stats(pcm16, rate):
@@ -77,15 +76,15 @@ def render(driver, text, name, rate=22254):
 
 def main():
     print("python", sys.version.replace("\n", " "))
-    print("driver file:", outspoken.__file__)
+    print("driver file:", macintalkvoices.__file__)
     print("ROM roots:", rom.search_roots())
     found, missing = rom.find()
     print("ROM files found:", sorted(found))
     print("ROM files missing:", missing)
 
-    print("\ncheck() ->", outspoken.SynthDriver.check())
+    print("\ncheck() ->", macintalkvoices.SynthDriver.check())
 
-    d = outspoken.SynthDriver()
+    d = macintalkvoices.SynthDriver()
     voices = d._get_availableVoices()
     print("\nvoices offered: %d" % len(voices))
     for vid, info in voices.items():

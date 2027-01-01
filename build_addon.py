@@ -59,7 +59,7 @@ def check_manifest():
 def main():
     check_manifest()
     os.makedirs(DIST, exist_ok=True)
-    out = os.path.join(DIST, "MacinTalk-OutSpoken-Voices-%s.nvda-addon" % version())
+    out = os.path.join(DIST, "MacinTalk-Voices-%s.nvda-addon" % version())
     count = 0
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for root, dirs, files in os.walk(ADDON):
